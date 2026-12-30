@@ -48,7 +48,7 @@ textarea,select{font:inherit;text-transform:uppercase;font-weight:bold}
 </style></head><body>
 <header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 96" height="30" role="img" aria-label="sTATUS"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fc3ff"/><stop offset="1" stop-color="#1463c4"/></linearGradient></defs><path fill="url(#g)" d="M50 90C20 70 4 52 4 31C4 16 15 6 29 6C39 6 46 12 50 20C54 12 61 6 71 6C85 6 96 16 96 31C96 52 80 70 50 90Z"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M19 45H31L40 27L53 64L62 45H81"/><g transform="translate(114 74) scale(0.072 -0.072)" fill="#123663"><path transform="translate(0 0)" d="M30 140Q233 125 350 125Q365 125 375.0 135.0Q385 145 385 160V195H170Q102 195 61.0 236.0Q20 277 20 345V380Q20 448 61.0 489.0Q102 530 170 530H510V400H230Q215 400 205.0 390.0Q195 380 195 365Q195 350 205.0 340.0Q215 330 230 330H410Q478 330 519.0 289.0Q560 248 560 180V140Q560 72 519.0 31.0Q478 -10 410 -10Q233 -10 30 10Z"/><path transform="translate(555.0 0)" d="M400 0H220V560H10V700H610V560H400Z"/><path transform="translate(1150.0 0)" d="M185 0H-10L255 700H455L720 0H525L480 125H230ZM275 255H435L355 490Z"/><path transform="translate(1835.0 0)" d="M400 0H220V560H10V700H610V560H400Z"/><path transform="translate(2430.0 0)" d="M510 700H690V190Q690 85 642.5 37.5Q595 -10 490 -10H260Q155 -10 107.5 37.5Q60 85 60 190V700H240V190Q240 130 300 130H450Q510 130 510 190Z"/><path transform="translate(3155.0 0)" d="M39 145Q313 130 410 130Q433 130 446.5 143.5Q460 157 460 180V270H230Q125 270 77.5 317.5Q30 365 30 470V500Q30 605 77.5 652.5Q125 700 230 700H581V560H270Q210 560 210 500V480Q210 420 270 420H450Q548 420 594.0 374.0Q640 328 640 230V180Q640 82 594.0 36.0Q548 -10 450 -10Q399 -10 342 -8L250 -4Q148 1 39 10Z"/></g></svg><b id="clk"></b><span id="who">Sem login</span></header>
 <main id="m"></main>
-<footer><span>v1.5</span><span id="msg">Pronto</span></footer>
+<footer><span>v1.7</span><span id="msg">Pronto</span></footer>
 <script src="config.js"></script>
 <style>#gate{position:fixed;inset:0;z-index:99999;background:#0f2540;display:grid;place-items:center;padding:16px}#gate form{background:#fff;color:#0b2447;border-radius:16px;padding:28px;width:min(340px,100%);display:grid;gap:12px;font-family:system-ui}#gate input{padding:11px;border:1px solid #b7c6dc;border-radius:8px;font-size:16px}#gate button{padding:12px;border:0;border-radius:8px;background:#1463c4;color:#fff;font-weight:700}#gate p{margin:0;color:#b3261e;min-height:1em}#rede{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);background:#b3261e;color:#fff;padding:4px 12px;border-radius:8px;z-index:99998}</style>
 <script>
@@ -854,14 +854,14 @@ async function painel_(){
  const gest=!GESTOR()?'':`<h3>Contas (${L.length})</h3>${L.map(c=>`<div class="linha ${c.org=='BOMBEIROS'?'vm':'az'}"><button type="button" data-e="${esc(c.u)}">${esc(c.u)}</button><span>${esc(c.nome)} · ${c.pat}${c.cargo!='OPERACIONAL'?' · '+c.cargo:''}</span>${c.u!=EU.u&&c.cargo!='ADMIN'?`<button type="button" class="red" data-x="${esc(c.u)}">Apagar</button>`:''}</div>`).join('')}
   <h3>Criar ou alterar conta</h3><label>Utilizador (número interno)<input type="text" id="nu"></label><label>Nome<input type="text" id="nn"></label><label>Password (vazio mantém)<input type="password" id="np" autocomplete="new-password"></label>
   <label>Instituição${sel('norg',adm?[['INEM','SEM'],['BOMBEIROS','Bombeiros']]:[[EU.org,EU.org=='INEM'?'SEM':'Bombeiros']])}</label><label>Patente<select id="npat"></select></label>${adm?`<label>Cargo${sel('ncar',[['OPERACIONAL','Operacional'],['DIRETOR','Diretor (SEM)'],['COMANDANTE','Comandante (Bombeiros)']])}</label>`:''}
-  <div>Formações: <label><input type="checkbox" id="f_codu"> CODU</label> <label><input type="checkbox" id="f_heli"> Helicóptero</label> <label><input type="checkbox" id="f_psi"> Psicologia</label></div><button type="button" id="gc" class="pri">Guardar conta</button>`;
+  <div id="f_tas" hidden>Formação: TAS</div><div id="f_sem">Formações: <label><input type="checkbox" id="f_codu"> CODU</label> <label><input type="checkbox" id="f_heli"> Helicóptero</label> <label><input type="checkbox" id="f_psi"> Psicologia</label></div><button type="button" id="gc" class="pri">Guardar conta</button>`;
  const o=win('Configuração',gest+`<h3>A minha password</h3><label>Atual<input type="password" id="pa"></label><label>Nova (mínimo 6)<input type="password" id="pn"></label><button type="button" id="gp">Mudar password</button>`,()=>{});
  o.firstElementChild.style.width='620px';
  $('#gp').onclick=async()=>{try{await rpc('st_password',{t:TOKEN,antiga:$('#pa').value,nova:$('#pn').value});say('Password alterada');o.remove()}catch(e){falha(e)}};
  if(!GESTOR())return;
- const pats=v=>{$('#npat').innerHTML=($('#norg').value=='INEM'?PAT:BOMB).map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')};pats();$('#norg').onchange=()=>pats();
+ const pats=v=>{const bv=$('#norg').value=='BOMBEIROS';$('#f_sem').hidden=bv;$('#f_tas').hidden=!bv;$('#npat').innerHTML=($('#norg').value=='INEM'?PAT:BOMB).map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')};pats();$('#norg').onchange=()=>pats();
  o.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const c=L.find(x=>x.u==b.dataset.e);$('#nu').value=c.u;$('#nn').value=c.nome;$('#norg').value=c.org;pats(c.pat);if(adm&&c.cargo!='ADMIN')$('#ncar').value=c.cargo;['codu','heli','psi'].forEach(i=>$('#f_'+i).checked=c[i])});
- $('#gc').onclick=async()=>{try{await rpc('st_guardar',{t:TOKEN,p_u:$('#nu').value,p_p:$('#np').value,p_nome:$('#nn').value,p_pat:$('#npat').value,p_org:$('#norg').value,p_cargo:adm?$('#ncar').value:'OPERACIONAL',p_codu:$('#f_codu').checked,p_heli:$('#f_heli').checked,p_psi:$('#f_psi').checked});say('Conta guardada');painel_()}catch(e){falha(e)}};
+ $('#gc').onclick=async()=>{try{await rpc('st_guardar',{t:TOKEN,p_u:$('#nu').value,p_p:$('#np').value,p_nome:$('#nn').value,p_pat:$('#npat').value,p_org:$('#norg').value,p_cargo:adm?$('#ncar').value:'OPERACIONAL',p_codu:$('#norg').value=='INEM'&&$('#f_codu').checked,p_heli:$('#norg').value=='INEM'&&$('#f_heli').checked,p_psi:$('#norg').value=='INEM'&&$('#f_psi').checked});say('Conta guardada');painel_()}catch(e){falha(e)}};
  o.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(b.textContent!='Confirmar')return b.textContent='Confirmar';try{await rpc('st_apagar',{t:TOKEN,p_u:b.dataset.x});painel_()}catch(e){falha(e)}})}
 config=painel_;painel=painel_;
 const menuW=menu;menu=function(){menuW();const ref=$('#out');if(!ref||$('#conta'))return;
@@ -955,4 +955,19 @@ function arrumar(){const f=document.querySelector('.ficha');if(!f||!F)return;
 }
 const fichaF=ficha;ficha=function(){fichaF();arrumar();emBlocos(document)};
 </script>
+<script type="text/status">
+// ───── v1.6 · mensagens: só contam as da sessão atual de um meio contactável (limite 2 minutos)
+function limparMensagens(){const U=unid(),todas=msgs(),vivas=todas.filter(m=>{const u=U[m.meio];return u&&Date.now()-u.t<12e4&&m.id>=(u.desde||0)});
+ if(vivas.length!==todas.length)put('st_msgs',vivas)}
+limparMensagens();setInterval(limparMensagens,3000);
+</script>
+<style>
+/* v1.7 · caixas de seleção grandes e alinhadas */
+input[type=checkbox],input[type=radio]{width:22px!important;height:22px!important;margin:0;padding:0;flex:none;accent-color:#1463c4}
+label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important;min-height:44px;margin:4px 0;padding:8px 12px!important;background:#fff;border:2px solid #b7c6dc;border-radius:8px;font-weight:700;cursor:pointer}
+label:has(>input:checked){background:#1463c4!important;border-color:#0c458c!important;color:#fff!important}
+label:has(>input:checked)>input{accent-color:#fff}
+label:has(>input:disabled){opacity:.45;cursor:default}
+#f_sem:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:center}#f_sem label{flex:1 1 140px}
+</style>
 </body></html>
